@@ -70,6 +70,8 @@ export class KingdomView {
     const standing = layers.filter((layer) => layer.solid);
     // While she rides something, the equipment layer draws her.
     if (!game.isBusy()) standing.push({ y: game.playerPos.y, draw: () => drawPrincess(game.playerPos) });
+    // A rainbow slide is a decoration, so its rider is layered just in front of it.
+    if (game.ride?.kind === 'rainbowslide') standing.push({ y: game.ride.depth, draw: () => this.drawRidingPrincess() });
     if (game.room === 'park2') standing.push(...this.parkLayers());
     if (game.room === 'pool') standing.push(...this.poolLayers());
     for (const friend of game.friendsHere()) {

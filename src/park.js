@@ -57,7 +57,7 @@ export const parkMethods = {
   parkSpots() {
     return [
       ...SWINGS.map((spot, index) => ({ id: `swing${index}`, at: SWING_FRONT[index], hit: rect(spot.x - 56, spot.y - 84, 112, 118), hint: 'swing', use: () => this.sitOnSwing(index) })),
-      { id: 'smallslide', at: SMALL_SLIDE_FOOT, hit: rect(138, 436, 200, 116), hint: 'go down the slide', use: () => this.rideSmallSlide() },
+      { id: 'smallslide', at: SMALL_SLIDE_FOOT, also: [v(260, 428), v(260, 566), SMALL_SLIDE_END], hit: rect(138, 436, 200, 116), hint: 'go down the slide', use: () => this.rideSmallSlide() },
       { id: 'tower', at: TOWER_FOOT, hit: rect(656, 540, 70, 136), hint: 'climb the stairs', use: () => this.climbTower() },
     ];
   },

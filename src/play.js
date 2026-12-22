@@ -1,11 +1,14 @@
 // Using the things in the parks and pool: rides, swimming, and the friends there.
 // Mixed into Game. Nothing here touches the page.
-import { add, distance, hasPoint, moveToward, v } from './geometry.js';
+import { add, distance, grow, hasPoint, moveToward, rect, v } from './geometry.js';
 import { TOWER_FOOT, TOWER_LENGTH, freshParkToys } from './park.js';
 import { LADDER_DECK, STEPS_DECK, freshPoolToys } from './pool.js';
-import { stepRide } from './rides.js';
+import { startRide, stepRide } from './rides.js';
 
 const REACH = 60;
+
+// A spot works from where she stands to use it, or from anywhere else around its equipment.
+const inReach = (pos, spot, reach) => [spot.at, ...(spot.also ?? [])].some((at) => distance(pos, at) < reach) || Boolean(spot.beside?.(pos));
 
 export const playMethods = {
   resetPlay() {
@@ -27,13 +30,41 @@ export const playMethods = {
   },
 
   playSpots() {
-    if (this.room === 'park2') return this.parkSpots();
-    return this.room === 'pool' ? this.poolSpots() : [];
+    const fixed = this.room === 'park2' ? this.parkSpots() : this.room === 'pool' ? this.poolSpots() : [];
+    return [...fixed, ...this.rainbowSlideSpots()];
+  },
+
+  // Every rainbow slide she has placed can be ridden, wherever it is.
+  rainbowSlideSpots() {
+    return this.decorations[this.room].filter((data) => data.id === 'slide').map((data) => {
+      const area = grow(this.itemRect(data), 40);
+      return {
+        id: 'rainbowslide', at: v(data.x, data.y + 40), hit: rect(data.x - 50, data.y - 50, 100, 100),
+        beside: (pos) => hasPoint(area, pos), hint: 'go down the slide', use: () => this.rideRainbowSlide(data),
+      };
+    });
+  },
+
+  rideRainbowSlide(data) {
+    if (this.navigationDirty) this.rebuildNavigation();
+    // A point on the drawing of the slide, turned the same way the slide is.
+    const on = (x, y) => {
+      const [dx, dy] = [[x, y], [-y, x], [-x, -y], [y, -x]][data.turn % 4];
+      return v(data.x + dx, data.y + dy);
+    };
+    const from = v(this.playerPos.x, this.playerPos.y);
+    const ride = startRide('rainbowslide', [
+      { points: [on(-30, 28), on(-30, -34), on(0, -34)], speed: 90, pose: 'climb' },
+      { points: [on(0, -34), on(5, 30)], speed: 70, gain: 190, pose: 'sit' },
+    ], from, this.nearestOpenPoint(on(5, 56), this.room));
+    ride.depth = data.y + 0.5;
+    this.boardRide(ride);
+    this.notify('Wheee!');
   },
 
   nearbySpot() {
     if (this.isBusy() || this.mode !== 'explore') return null;
-    return this.playSpots().find((spot) => distance(this.playerPos, spot.at) < REACH) ?? null;
+    return this.playSpots().find((spot) => inReach(this.playerPos, spot, REACH)) ?? null;
   },
 
   boardRide(ride) {
@@ -102,11 +133,11 @@ export const playMethods = {
   clickPlay(pos) {
     if (this.room === 'pool' && this.swim) return this.clickPool(pos);
     if (this.room === 'park2' && this.clickTower(pos)) return true;
-    const spot = this.playSpots().find((entry) => hasPoint(entry.hit, pos));
+    const spot = this.playSpots().find((entry) => [entry.hit, ...(entry.moreHits ?? [])].some((hit) => hasPoint(hit, pos)));
     if (!spot) return false;
     if (this.ride?.kind === 'swing') this.leaveRide();
     else if (this.isBusy()) return true;
-    else if (distance(this.playerPos, spot.at) > 130) this.notify('Walk a little closer!');
+    else if (!inReach(this.playerPos, spot, 130)) this.notify('Walk a little closer!');
     else spot.use();
     return true;
   },

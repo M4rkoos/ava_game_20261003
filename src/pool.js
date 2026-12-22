@@ -55,7 +55,7 @@ export const poolMethods = {
     return [
       { id: 'steps', at: STEPS_DECK, hit: rect(196, 396, 76, 70), hint: 'get in the water', use: () => this.getIn(STEPS_IN) },
       { id: 'ladder', at: LADDER_DECK, hit: rect(732, 404, 56, 70), hint: 'get in the water', use: () => this.getIn(LADDER_IN) },
-      { id: 'waterslide', at: SLIDE_FOOT, hit: rect(760, 156, 124, 176), hint: 'go down the water slide', use: () => this.rideWaterSlide() },
+      { id: 'waterslide', at: SLIDE_FOOT, also: [v(730, 280)], hit: rect(760, 156, 124, 176), moreHits: [rect(650, 170, 110, 220)], hint: 'go down the water slide', use: () => this.rideWaterSlide() },
     ];
   },
 

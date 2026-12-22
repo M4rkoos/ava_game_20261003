@@ -597,6 +597,29 @@ test('she climbs the tower, comes back down, and rides the big slide', () => {
   assert.ok(game.canWalk(game.playerPos));
 });
 
+test('she rides a rainbow slide from beside it, however it is turned', () => {
+  for (let turn = 0; turn < 4; turn++) {
+    visit('playground', v(464, 200));
+    game.decorations.playground = [game.item('slide', 320, 352, turn)];
+    game.navigationDirty = true;
+    game.playerPos = v(320, 420);
+    game.useNearby();
+    assert.equal(game.ride.kind, 'rainbowslide');
+    hold(STILL, () => game.ride === null);
+    assert.ok(game.canWalk(game.playerPos));
+  }
+});
+
+test('the park and pool slides start from around the slide, not only the ladder', () => {
+  for (const [room, spot, kind] of [['park2', v(352, 566), 'smallslide'], ['pool', v(720, 280), 'waterslide']]) {
+    visit(room, spot);
+    assert.ok(game.canWalk(spot));
+    game.useNearby();
+    assert.equal(game.ride.kind, kind);
+    game.ride = null;
+  }
+});
+
 test('tic-tac-toe blocks spin, and all eight lines sparkle', () => {
   const toys = game.parkToys;
   for (const expected of ['X', 'O', '']) {
