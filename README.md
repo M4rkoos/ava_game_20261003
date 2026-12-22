@@ -1,20 +1,20 @@
 # Princess Petal
 
-A playable, cozy **Godot 4** 2D decorating game. You are a princess making a little kingdom your own, with a rose-roof cottage and a blooming garden. All artwork is drawn in Godot; no asset packs or plugins are required.
+A playable, cozy 2D decorating game for the browser, drawn with **Three.js**. You are a princess making a little kingdom your own, with a rose-roof cottage and a blooming garden. All artwork is drawn in code; there are no asset packs, and nothing to install besides Node.js.
 
 **▶ Play / view the game:** https://github.com/M4rkoos/ava_game_20261003
 
 ## Play
 
-1. Install **Godot 4.4 or newer** (the standard version is sufficient).
-2. Import `project.godot` from this folder in Godot's Project Manager.
-3. Open the project and press **F6** on `main.tscn`, or **F5** to run the project.
-
-From a terminal:
+You need [Node.js](https://nodejs.org) 20 or newer and a browser with WebGL.
 
 ```sh
-godot --path /root/Games/ava_game_20261003
+npm start
 ```
+
+Then open http://localhost:8000. For a different port, run `node serve.js 9000`.
+
+Opening `index.html` straight from the folder does not work, because browsers block JavaScript modules there. There is no build step, so any static web host can serve the folder as it is.
 
 ## Your kingdom
 
@@ -27,6 +27,8 @@ godot --path /root/Games/ava_game_20261003
 - **Customize every villager:** click the three-faces button or visit the community center's styling desk. Pick one of the ten portraits, then choose outfits, dress colors, hairstyles, hair colors, skin tones, accessories, and a name. Picture buttons show each choice; a large preview shows the selected friend. Changes appear on the villager immediately and save separately in each slot.
 - **Name yourself:** open Dress up and type your princess's name into the name field at the top. Your name appears above your character and is saved separately in each kingdom, along with the ten villagers' names.
 - **Community playground:** walk down through the community center's door to a playground below it, with a rainbow slide, seesaw, merry-go-round, sandbox, swing, and all outdoor decorations. Walk up through the gate to return.
+- **Bluebell Park:** walk down through the playground's bottom gate. Swing, go down the small slide, or climb the play tower past spinning tic-tac-toe, color blocks, a ship's wheel, beads, and a bell, and at the top you slide straight down the big blue slide. Walk up to something and press **E** or click it. Two friends, Pip and Willow, play there too.
+- **Community pool:** walk right through the door in the community center. Get in by the steps or ladder, swim with the walking keys, ride the water slide, drift in the float ring, bump the beach ball, collect three diving rings, and swim under the fountain. Your princess wears a swimsuit in the water and her own outfit again on land.
 - **Community center:** follow the new walkway on the right side of the garden to a shared building with ping-pong, pool, and pinball. Four more villagers actually visit and play the machines, with paddles, pool cues, and pinball hand movements. Balls and flippers animate only while a villager is playing; unoccupied games remain still. All machines can be moved, rotated, recolored, removed, undone, or placed again.
 - **Villagers sit down:** chairs, stools, sofas, benches, swings, beds, picnic blankets, and gazebos all provide seating. Bigger seats can hold two villagers. Villagers walk to an available spot before sitting, and respect seats already reserved by someone else. Rotated furniture works too.
 - **Drinks and straws:** a new drink station serves cups in **pink, red, yellow, blue, or purple**. Villagers reserve a seat, collect their cup, walk back, sit, and sip through its straw. They carry cups while walking but only drink when seated. Moving or deleting their furniture makes them find a new activity safely.
@@ -54,7 +56,7 @@ Everything in the catalog is unlimited and free. Choosing options does not requi
 - **Dress / palette / hair / colorful hair / face / crown:** outfit shapes, dress colors, hairstyles, hair colors, skin tones, and head accessories.
 - **Left and right triangles:** browse more pictures. The dots show which page is open.
 - **Moon / sun:** switch lighting. **Floppy disk / folder at the top:** open the three-slot save/load menu.
-- **Flower, star, and moon cards:** the three save slots. **Floppy disk in a card:** save your current kingdom there. **Folder in a card:** load that kingdom. **Green plus:** start a new kingdom in an empty slot. **Footprints at the bottom:** return to playing.
+- **Flower, star, and moon cards:** the three save slots. **Small folder at the top of a card:** bring in a kingdom from a save file. **Floppy disk in a card:** save your current kingdom there. **Folder in a card:** load that kingdom. **Green plus:** start a new kingdom in an empty slot. **Footprints at the bottom:** return to playing.
 
 ## Controls
 
@@ -85,25 +87,44 @@ When a UI button has keyboard focus, arrow keys still walk the princess. Click t
 
 ## Save data
 
-Your three kingdoms are stored in `user://princess_petal_slot_1.json`, `princess_petal_slot_2.json`, and `princess_petal_slot_3.json`. The game remembers which slot you last used in `princess_petal_slots.cfg`. Each save includes decorations, outfit, pet and name, palettes, lighting, room, and princess position.
+Your three kingdoms are kept in this browser's local storage, as `princess_petal_slot_1`, `princess_petal_slot_2`, and `princess_petal_slot_3`. The game remembers which slot you last used. Each save includes decorations, outfit, pet and name, palettes, lighting, room, and princess position.
 
-The original `princess_petal.json` is copied into slot one automatically on the first run after this update and kept as a backup. Migration never replaces an existing slot one. Older slots automatically receive the new community center. Older centers receive a drink station and styling desk in clear spaces once; after saving with the relevant update, furniture you delete stays deleted. All ten villagers' names and appearances are saved with each kingdom.
+Saves belong to one browser and one address, so another browser, or another port, starts fresh. Clearing the browser's site data erases them.
+
+**Bringing in older kingdoms:** saves from the earlier desktop edition (`princess_petal_slot_1.json` and so on) still work. Open the save menu, click the small folder at the top of a slot, and choose the file. The game asks before replacing a slot that is already in use.
+
+Older slots automatically receive the new community center. Older centers receive a drink station and styling desk in clear spaces once; after saving with the relevant update, furniture you delete stays deleted. All ten villagers' names and appearances are saved with each kingdom.
 
 Saving to another slot copies your current kingdom there and makes it the active slot. Loading a different slot first saves the kingdom you are leaving. Loading your current slot restores its last save without overwriting it first. Movement and automatic saves pause while the save/load menu is open. An unreadable slot cannot replace the current kingdom, and New only works on empty slots.
 
-Godot saves these files outside the project in its application data folder. In the editor, **Project → Open User Data Folder** opens that folder.
+## Your castle
+
+Click the castle button at the top to turn your cottage into a castle, and click it again to switch back. Nothing you have placed is lost.
+
+- **Inside:** a great stone hall with seven extra pieces of furniture (throne, suit of armor, candelabra, treasure chest, dragon statue, four-poster bed, banquet table) and six wall hangings for the back wall (banner, tapestry, portrait, torch, shield, stained glass).
+- **Decorate the castle:** press **B**, then the castle picture, to choose stone color, roof color, flag color, emblem, and door.
+- Hangings stay saved while your home is a cottage and reappear with the castle.
 
 ## Project files
 
-- `main.tscn` — the starting scene.
-- `scripts/main.gd` — controls, decorating, UI, customization, and persistence.
-- `scripts/world.gd` — original procedural artwork and character animation.
-- `tests/check_game.gd` — one runnable integration check using a separate temporary save.
+- `index.html`, `styles.css` — the page and its panels.
+- `src/main.js` — starts the game and connects the keyboard, mouse, and window.
+- `src/game.js` — walking, decorating, customization, and the pet.
+- `src/villagers.js` — what the villagers do. `src/navigation.js` finds their paths.
+- `src/saves.js` — save slots, checking loaded data, and upgrading older saves.
+- `src/data.js` — the catalog, palettes, and names.
+- `src/art.js` — original procedural artwork and character animation.
+- `src/park.js` and `src/pool.js` — the play tower, rides, swimming, and toys, drawn by `src/parkArt.js` and `src/poolArt.js`. `src/play.js` and `src/rides.js` are what they share.
+- `src/gfx.js` — flat shapes and text on top of Three.js. `src/scene.js` draws each frame and the button pictures.
+- `src/ui.js` — the picture-button panels.
+- `serve.js` — the small local server.
+- `tests/game.test.js` — checks the rules of the game without a browser.
+- `vendor/` — Three.js r188 (MIT) and the Open Sans font (OFL), with their licenses.
 
-Run the check:
+Run the checks:
 
 ```sh
-godot --headless --path /root/Games/ava_game_20261003 --script res://tests/check_game.gd
+npm test
 ```
 
-This is a complete small sandbox: decorate, explore, customize, and save. To add a decoration, add its catalog entry in `main.gd` and its drawing in `world.gd`.
+This is a complete small sandbox: decorate, explore, customize, and save. To add a decoration, add its catalog entry in `src/data.js` and its drawing in `src/art.js`.

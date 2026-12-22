@@ -1,0 +1,14 @@
+{
+  "name": "princess-petal",
+  "version": "1.0.0",
+  "description": "A cozy 2D decorating game drawn with Three.js.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

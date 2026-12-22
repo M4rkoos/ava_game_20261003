@@ -1,0 +1,268 @@
+@font-face {
+  font-family: 'Open Sans';
+  font-weight: 600;
+  src: url('vendor/fonts/open-sans-latin-600-normal.woff2') format('woff2');
+}
+
+:root {
+  --cream: #fffaf5;
+  --ink: #66566f;
+  --plum: #805276;
+  --edge: #e8d9dd;
+  --rose: #f3d1e0;
+  --rose-edge: #cc8eaa;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: #f5f0e8;
+  color: var(--ink);
+  font: 600 15px/1.35 'Open Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* The game is laid out at 1280 x 800, then scaled to fit the window. */
+#stage {
+  position: absolute;
+  width: 1280px;
+  height: 800px;
+  transform-origin: 0 0;
+  user-select: none;
+}
+
+#world {
+  position: absolute;
+  inset: 0;
+  width: 1280px;
+  height: 800px;
+}
+
+.panel {
+  position: absolute;
+  display: flex;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--cream);
+}
+
+#header {
+  left: 20px;
+  top: 16px;
+  width: 1240px;
+  height: 80px;
+  gap: 14px;
+}
+
+#title {
+  width: 280px;
+}
+
+#title h1 {
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 40px;
+  color: var(--plum);
+}
+
+#title p {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #9b889b;
+}
+
+#modes,
+#tools {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#tools {
+  margin-left: auto;
+}
+
+#sidebar {
+  left: 948px;
+  top: 112px;
+  width: 312px;
+  height: 604px;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: #e2c6d3 transparent;
+}
+
+#sidebar > * {
+  flex: none;
+}
+
+#footer {
+  left: 20px;
+  top: 732px;
+  width: 1240px;
+  height: 50px;
+  align-items: center;
+  border-radius: 14px;
+}
+
+#location {
+  width: 212px;
+  font-size: 12px;
+  color: #9f778b;
+}
+
+#hint {
+  flex: 1;
+  font-size: 14px;
+  white-space: pre;
+}
+
+#save-status {
+  font-size: 12px;
+  color: #ab929e;
+}
+
+#toast {
+  position: absolute;
+  left: 46px;
+  top: 122px;
+  max-width: 860px;
+  padding: 9px 20px;
+  border-radius: 10px;
+  background: #80647e;
+  color: var(--cream);
+  pointer-events: none;
+}
+
+#problem {
+  position: fixed;
+  inset: auto 24px 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--plum);
+  color: var(--cream);
+  text-align: center;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.row.tight {
+  gap: 4px;
+}
+
+.row.center {
+  justify-content: center;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+button {
+  position: relative;
+  flex: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--cream);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #d9a7bb;
+  background: #f9e4ed;
+}
+
+button:active,
+button.active {
+  border-color: var(--rose-edge);
+  background: var(--rose);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: -1px;
+}
+
+button canvas {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  pointer-events: none;
+}
+
+.check::after {
+  content: '✓';
+  position: absolute;
+  left: 5px;
+  top: 0;
+  font-size: 17px;
+  color: var(--plum);
+}
+
+.dot {
+  font-size: 12px;
+}
+
+input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #d9a7bb;
+  border-radius: 10px;
+  background: var(--cream);
+  font-size: 17px;
+  user-select: text;
+}
+
+.slot {
+  width: 276px;
+  padding: 10px 14px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+
+.slot.active {
+  border-color: #b687aa;
+}
+
+.slot .row + .row {
+  margin-top: 4px;
+}
+
+.slot .dots {
+  flex: 1;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #a8819d;
+}
